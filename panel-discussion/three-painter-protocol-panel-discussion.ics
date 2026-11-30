@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Three Painter Protocol//Panel discussion//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:panel-discussion-20261215@threepainterprotocol.net
+DTSTAMP:20261123T122501Z
+DTSTART:20261215T153000Z
+DTEND:20261215T173000Z
+SUMMARY:Three Painter Protocol: A Panel Discussion
+LOCATION:Gorvy Lecture Theatre\, Royal College of Art\, Dyson Building\, 1 
+ Hester Road\, London SW11 4AY
+DESCRIPTION:A panel discussion with Jesse Ash\, Rebecca Fortnum\, Seungjo J
+ eong and Emma Cocker.\nhttps://www.threepainterprotocol.net/panel-discussi
+ on/
+URL:https://www.threepainterprotocol.net/panel-discussion/
+END:VEVENT
+END:VCALENDAR

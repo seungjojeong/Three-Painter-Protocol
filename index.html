@@ -28,8 +28,9 @@
   Images live in /images beside this file. GitHub Pages is
   case-sensitive, so the filenames must match exactly.
 
-  The panel discussion notice under the header is a placeholder
-  until the event is announced.
+  The panel discussion has its own page, panel-discussion/. After
+  15 December, change the notice under the header to the past tense,
+  or remove it.
   ============================================================
 -->
 
@@ -130,7 +131,10 @@
       ],
       "url": "https://www.threepainterprotocol.net/",
       "sameAs": ["https://www.thetransformationgallery.co.uk/post/three-painter-protocol"],
-      "subjectOf": { "@id": "https://www.threepainterprotocol.net/#cocker-text" },
+      "subjectOf": [
+        { "@id": "https://www.threepainterprotocol.net/#cocker-text" },
+        { "@id": "https://www.threepainterprotocol.net/panel-discussion/#event" }
+      ],
       "recordedIn": [
         { "@id": "https://youtu.be/0k2LPoZsboY" },
         { "@id": "https://youtu.be/xnA7mBp9UBM" },
@@ -242,14 +246,48 @@
       "jobTitle": "Artist and researcher",
       "description": "Artist and researcher based in London, with a background in software engineering. His doctoral research, 'Painting Practice as Network: The Interoperability of Contemporary Painting', reconsiders the relation between a painting and its on-screen image.",
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "School of the Art Institute of Chicago" },
-        { "@type": "CollegeOrUniversity", "name": "Royal College of Art" }
+        { "@id": "https://www.threepainterprotocol.net/#saic" },
+        { "@id": "https://www.threepainterprotocol.net/#rca" }
       ],
+      "url": "https://www.seungjojeong.net/",
       "sameAs": [
-        "https://www.seungjojeong.net/",
+        "https://www.seungjojeong.net/#jeong",
         "https://orcid.org/0000-0002-6633-8114",
         "https://www.rca.ac.uk/research-innovation/research-degrees/research-students/seungjo-jeong/",
-        "https://www.instagram.com/seungjo.jeong/"
+        "https://www.instagram.com/seungjo.jeong/",
+        "https://www.youtube.com/@seungjojeong"
+      ]
+    },
+
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://www.threepainterprotocol.net/#rca",
+      "name": "Royal College of Art",
+      "url": "https://www.rca.ac.uk/",
+      "containedInPlace": { "@id": "https://www.threepainterprotocol.net/#london" },
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q1753535",
+        "https://www.rca.ac.uk/"
+      ]
+    },
+
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://www.threepainterprotocol.net/#saic",
+      "name": "School of the Art Institute of Chicago",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q7432601",
+        "https://www.saic.edu/"
+      ]
+    },
+
+    {
+      "@type": "City",
+      "@id": "https://www.threepainterprotocol.net/#london",
+      "name": "London",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q84",
+        "https://www.geonames.org/2643743"
       ]
     },
 
@@ -1474,7 +1512,9 @@
 
   <section class="notice" id="panel-discussion" aria-labelledby="panel-heading">
     <h2 id="panel-heading">A panel discussion</h2>
-    <p>To be announced.</p>
+    <p class="meta">Gorvy Lecture Theatre, Royal College of Art, London</p>
+    <p class="meta">Tuesday 15 December 2026 · 3.30–5.30pm</p>
+    <p><a href="panel-discussion/">Three Painter Protocol: A Panel Discussion</a></p>
   </section>
 
   <h2>The protocol</h2>
