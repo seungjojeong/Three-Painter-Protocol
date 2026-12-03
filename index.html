@@ -1501,6 +1501,33 @@
     #lightbox.open img { animation: zoomin 0.18s ease-out; }
     @keyframes zoomin { from { opacity: 0; transform: scale(0.98); } }
   }
+  /* Grouping the paintings: a switch above the grid (shown only when the
+     script runs), and the reference-and-responses rows: one per reference
+     painting, read left to right, with one arrow from the reference to its
+     responses and none between the two responses, since the phase 2 painting
+     answers the reference, not the phase 1 painting. */
+  .view-switch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.1rem;
+                 margin: -0.5rem 0 0.5rem; font-size: 0.9375rem; color: var(--quiet); }
+  .view-switch[hidden] { display: none; }
+  /* where the heading gives the painter, the caption does not repeat it
+     (the artist, 3 December); the enlarged view still names the painter */
+  #paintings[data-view="painter"] .painter { display: none; }
+  .view-switch button { background: none; border: 0; padding: 0; font: inherit; color: var(--quiet);
+                        cursor: pointer; text-decoration: underline; text-decoration-color: transparent;
+                        text-underline-offset: 0.25em; }
+  .view-switch button:hover { color: var(--ink); }
+  .view-switch button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+  .view-switch button:focus-visible { outline: 2px solid var(--quiet); outline-offset: 3px; }
+  #paintings .works.chain, #paintings .works.final { border-top: 1px solid var(--rule); padding-top: 2.25rem; margin-top: 2.5rem; }
+  #paintings h3 + .works.final { border-top: 0; padding-top: 0; margin-top: 1.75rem; }
+  @media (min-width: 46rem) {
+    #paintings .works { grid-template-columns: repeat(3, 1fr); }
+    #paintings .works.chain a.zoom { position: relative; }
+    #paintings .works.chain figure:nth-child(2) a.zoom::before {
+      content: "\2192"; position: absolute; left: -1.6rem; top: 50%;
+      transform: translateY(-50%); color: var(--ink); font-size: 1.25rem; opacity: 0.7;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1524,89 +1551,95 @@
   <p>Phase 3 turned the process back on itself. Jesse and Rebecca responded to the exchange as a whole; Seungjo responded to a painting made in response to his own. Twelve paintings result: three reference works, six responses and three made in the final phase.</p>
 
   <h2>The paintings</h2>
-
-  <h3>Jesse Ash</h3>
-  <div class="works">
-    <figure id="ash-untitled">
-      <a class="zoom" href="images/work-ash-untitled-2019.jpg"><img src="images/work-ash-untitled-2019.jpg"
-           alt="A black form like a torn curtain hangs across the top of a tawny ochre landscape, with a pale green-white field below. Small dots of colour are scattered along the black edges."></a>
-      <figcaption><span class="t">Untitled</span>, 2019<br>30 &times; 37 cm &middot; oil on board</figcaption>
-      <p class="rel">Answered by <a href="#jeong-in-transit"><em>In Transit</em></a> and <a href="#fortnum-portrait-of-space"><em>Portrait of Space (Jesse Ash &amp; Lee Miller)</em></a>.</p>
-    </figure>
-    <figure id="ash-play-for-view-finding">
-      <a class="zoom" href="images/work-ash-a-play-for-view-finding-2026.jpg"><img src="images/work-ash-a-play-for-view-finding-2026.jpg"
-           alt="Vertical panels in soft greens, pinks and greys overlap like sheets of tracing paper. An orange band sits at the top left, a pale blue-white shape falls through the upper centre, and clusters of red, yellow and deep purple gather at the right."></a>
-      <figcaption><span class="t">A Play for View Finding</span>, 2026<br>88 &times; 66 cm &middot; oil on board</figcaption>
-      <p class="rel">In response to <a href="#jeong-amber"><em>Amber</em></a> (Phase 1).</p>
-    </figure>
-    <figure id="ash-display-screen">
-      <a class="zoom" href="images/work-ash-display-screen-2026.jpg"><img src="images/work-ash-display-screen-2026.jpg"
-           alt="A pale olive-green scene of fallen branches and grass, interrupted at its centre by a blank cream shape. A painted white border carries the faint instruction “fold forward”; the whole sits in a dark wooden frame."></a>
-      <figcaption><span class="t">Display (screen)</span>, 2026<br>23 &times; 29 cm &middot; oil on board</figcaption>
-      <p class="rel">In response to <a href="#fortnum-prosopopoeia"><em>Prosopopoeia (Dressler, Nina Resch)</em></a> (Phase 2).</p>
-    </figure>
-    <figure id="ash-display-dirty-linen">
-      <a class="zoom" href="images/work-ash-display-dirty-linen-2026.jpg"><img src="images/work-ash-display-dirty-linen-2026.jpg"
-           alt="Painted in the form of a Polaroid, with a white border and a handwritten note at the lower right. Within it, cloths in orange, yellow, red, teal and dark brown hang from the branches of a tree in bright green foliage."></a>
-      <figcaption><span class="t">Display (dirty linen)</span>, 2026<br>25 &times; 27 cm &middot; oil on board</figcaption>
-      <p class="rel">(Phase 3)</p>
-    </figure>
+  <div class="view-switch" role="group" aria-label="Group the paintings" hidden>
+    <span>Group by</span>
+    <button type="button" data-view="painter" aria-pressed="false">Painter</button>
+    <button type="button" data-view="phase" aria-pressed="false">Phase</button>
+    <button type="button" data-view="reference" aria-pressed="true">Reference and responses</button>
   </div>
+  <div id="paintings" data-view="reference">
+    <div class="works chain">
+      <figure id="ash-untitled" data-place="Reference painting">
+        <a class="zoom" href="images/work-ash-untitled-2019.jpg"><img src="images/work-ash-untitled-2019.jpg"
+             alt="A black form like a torn curtain hangs across the top of a tawny ochre landscape, with a pale green-white field below. Small dots of colour are scattered along the black edges."></a>
+        <figcaption><span class="painter">Jesse Ash<br></span><span class="t">Untitled</span>, 2019<br>30 &times; 37 cm &middot; oil on board</figcaption>
+        <p class="rel">Answered by <a href="#jeong-in-transit"><em>In Transit</em></a> and <a href="#fortnum-portrait-of-space"><em>Portrait of Space (Jesse Ash &amp; Lee Miller)</em></a><span class="place"> (Reference painting)</span>.</p>
+      </figure>
+      <figure id="fortnum-portrait-of-space" data-place="Phase 1">
+        <a class="zoom" href="images/work-fortnum-portrait-of-space-2026.jpg"><img src="images/work-fortnum-portrait-of-space-2026.jpg"
+             alt="Two small panels. At left, a pale conical form opens through dark olive and deep navy; at right, an entirely red landscape of clouded sky above still water."></a>
+        <figcaption><span class="painter">Rebecca Fortnum<br></span><span class="t">Portrait of Space (Jesse Ash &amp; Lee Miller)</span>, 2026<br>20 &times; 15 cm each, 2 parts &middot; oil on gesso panel</figcaption>
+        <p class="rel">In response to <a href="#ash-untitled"><em>Untitled</em></a><span class="place"> (Phase 1)</span>.</p>
+      </figure>
+      <figure id="jeong-in-transit" data-place="Phase 2">
+        <a class="zoom" href="images/work-jeong-in-transit-2026.jpg"><img src="images/work-jeong-in-transit-2026.jpg"
+             alt="A pale blue-green form rises against a black, thickly worked ground scattered with small dots of colour, broken at the lower right by a dark circular void."></a>
+        <figcaption><span class="painter">Seungjo Jeong<br></span><span class="t">In Transit</span>, 2026<br>40 &times; 50 cm &middot; acrylic on linen</figcaption>
+        <p class="rel">In response to <a href="#ash-untitled"><em>Untitled</em></a><span class="place"> (Phase 2)</span>.</p>
+      </figure>
+    </div>
 
-  <h3>Rebecca Fortnum</h3>
-  <div class="works">
-    <figure id="fortnum-prosopopoeia">
-      <a class="zoom" href="images/work-fortnum-prosopopoeia-2019.jpg"><img src="images/work-fortnum-prosopopoeia-2019.jpg"
-           alt="Two panels. At left, a head with copper-red hair and a pale, downcast face against deep green; at right, a grey panel faintly drawn with interlacing linear figures."></a>
-      <figcaption><span class="t">Prosopopoeia (Dressler, Nina Resch)</span>, 2019<br>25 &times; 20 cm each, 2 parts &middot; oil on gesso panel</figcaption>
-      <p class="rel">Answered by <a href="#jeong-sitter"><em>Sitter</em></a> and <a href="#ash-display-screen"><em>Display (screen)</em></a>.</p>
-    </figure>
-    <figure id="fortnum-portrait-of-space">
-      <a class="zoom" href="images/work-fortnum-portrait-of-space-2026.jpg"><img src="images/work-fortnum-portrait-of-space-2026.jpg"
-           alt="Two small panels. At left, a pale conical form opens through dark olive and deep navy; at right, an entirely red landscape of clouded sky above still water."></a>
-      <figcaption><span class="t">Portrait of Space (Jesse Ash &amp; Lee Miller)</span>, 2026<br>20 &times; 15 cm each, 2 parts &middot; oil on gesso panel</figcaption>
-      <p class="rel">In response to <a href="#ash-untitled"><em>Untitled</em></a> (Phase 1).</p>
-    </figure>
-    <figure id="fortnum-considering-sj-schema">
-      <a class="zoom" href="images/work-fortnum-considering-sj-schema-2026.jpg"><img src="images/work-fortnum-considering-sj-schema-2026.jpg"
-           alt="Two small panels in greys and black, each showing the same standing figure in front of a painted rectangular sheet: one against a warm pale ground, the other against dark grey."></a>
-      <figcaption><span class="t">Considering SJ&rsquo;s schema (The Age of Bronze)</span>, 2026<br>25 &times; 20 cm each, 2 parts &middot; oil on gesso panel</figcaption>
-      <p class="rel">In response to <a href="#jeong-amber"><em>Amber</em></a> (Phase 2). Answered by <a href="#jeong-age-of-bronze"><em>The Age of Bronze</em></a>.</p>
-    </figure>
-    <figure id="fortnum-age-of-bronze-ii">
-      <a class="zoom" href="images/work-fortnum-age-of-bronze-ii-2026.jpg"><img src="images/work-fortnum-age-of-bronze-ii-2026.jpg"
-           alt="Two large sheets of paper pinned to the wall, each carrying a standing nude figure in washed blue-green — one paler, one deeper in tone — with one arm raised above the head and the other bent upward, after Rodin’s sculpture."></a>
-      <figcaption><span class="t">Untitled (The Age of Bronze ii)</span>, 2026<br>150 &times; 122 cm each, 2 parts &middot; watercolour, gouache and pencil on paper</figcaption>
-      <p class="rel">(Phase 3)</p>
-    </figure>
-  </div>
+    <div class="works chain">
+      <figure id="fortnum-prosopopoeia" data-place="Reference painting">
+        <a class="zoom" href="images/work-fortnum-prosopopoeia-2019.jpg"><img src="images/work-fortnum-prosopopoeia-2019.jpg"
+             alt="Two panels. At left, a head with copper-red hair and a pale, downcast face against deep green; at right, a grey panel faintly drawn with interlacing linear figures."></a>
+        <figcaption><span class="painter">Rebecca Fortnum<br></span><span class="t">Prosopopoeia (Dressler, Nina Resch)</span>, 2019<br>25 &times; 20 cm each, 2 parts &middot; oil on gesso panel</figcaption>
+        <p class="rel">Answered by <a href="#jeong-sitter"><em>Sitter</em></a> and <a href="#ash-display-screen"><em>Display (screen)</em></a><span class="place"> (Reference painting)</span>.</p>
+      </figure>
+      <figure id="jeong-sitter" data-place="Phase 1">
+        <a class="zoom" href="images/work-jeong-sitter-2026.jpg"><img src="images/work-jeong-sitter-2026.jpg"
+             alt="Two panels hung one above the other, each holding a blue trapezoid on bare linen between bands of pink, grey and green. The lower panel inverts the arrangement of the upper."></a>
+        <figcaption><span class="painter">Seungjo Jeong<br></span><span class="t">Sitter</span>, 2026<br>45 &times; 35 cm each, 2 parts &middot; acrylic on linen</figcaption>
+        <p class="rel">In response to <a href="#fortnum-prosopopoeia"><em>Prosopopoeia (Dressler, Nina Resch)</em></a><span class="place"> (Phase 1)</span>.</p>
+      </figure>
+      <figure id="ash-display-screen" data-place="Phase 2">
+        <a class="zoom" href="images/work-ash-display-screen-2026.jpg"><img src="images/work-ash-display-screen-2026.jpg"
+             alt="A pale olive-green scene of fallen branches and grass, interrupted at its centre by a blank cream shape. A painted white border carries the faint instruction “fold forward”; the whole sits in a dark wooden frame."></a>
+        <figcaption><span class="painter">Jesse Ash<br></span><span class="t">Display (screen)</span>, 2026<br>23 &times; 29 cm &middot; oil on board</figcaption>
+        <p class="rel">In response to <a href="#fortnum-prosopopoeia"><em>Prosopopoeia (Dressler, Nina Resch)</em></a><span class="place"> (Phase 2)</span>.</p>
+      </figure>
+    </div>
 
-  <h3>Seungjo Jeong</h3>
-  <div class="works">
-    <figure id="jeong-amber">
-      <a class="zoom" href="images/work-jeong-amber-2022.jpg"><img src="images/work-jeong-amber-2022.jpg"
-           alt="A yellow and orange border opens inward onto two trapezoids of bare linen — one deep, one shallow — with a small disc of linen left unpainted at the top. The weave of the support is visible wherever the paint stops."></a>
-      <figcaption><span class="t">Amber</span>, 2022<br>50 &times; 40 cm &middot; acrylic on linen</figcaption>
-      <p class="rel">Answered by <a href="#ash-play-for-view-finding"><em>A Play for View Finding</em></a> and <a href="#fortnum-considering-sj-schema"><em>Considering SJ’s schema (The Age of Bronze)</em></a>.</p>
-    </figure>
-    <figure id="jeong-sitter">
-      <a class="zoom" href="images/work-jeong-sitter-2026.jpg"><img src="images/work-jeong-sitter-2026.jpg"
-           alt="Two panels hung one above the other, each holding a blue trapezoid on bare linen between bands of pink, grey and green. The lower panel inverts the arrangement of the upper."></a>
-      <figcaption><span class="t">Sitter</span>, 2026<br>45 &times; 35 cm each, 2 parts &middot; acrylic on linen</figcaption>
-      <p class="rel">In response to <a href="#fortnum-prosopopoeia"><em>Prosopopoeia (Dressler, Nina Resch)</em></a> (Phase 1).</p>
-    </figure>
-    <figure id="jeong-in-transit">
-      <a class="zoom" href="images/work-jeong-in-transit-2026.jpg"><img src="images/work-jeong-in-transit-2026.jpg"
-           alt="A pale blue-green form rises against a black, thickly worked ground scattered with small dots of colour, broken at the lower right by a dark circular void."></a>
-      <figcaption><span class="t">In Transit</span>, 2026<br>40 &times; 50 cm &middot; acrylic on linen</figcaption>
-      <p class="rel">In response to <a href="#ash-untitled"><em>Untitled</em></a> (Phase 2).</p>
-    </figure>
-    <figure id="jeong-age-of-bronze">
-      <a class="zoom" href="images/work-jeong-age-of-bronze-2026.jpg"><img src="images/work-jeong-age-of-bronze-2026.jpg"
-           alt="A tall narrow column of horizontal bands — white, ochre, charcoal, blue-grey — each softening into the next where they meet."></a>
-      <figcaption><span class="t">The Age of Bronze</span>, 2026<br>160 &times; 40 cm &middot; acrylic on linen</figcaption>
-      <p class="rel">In response to <a href="#fortnum-considering-sj-schema"><em>Considering SJ’s schema (The Age of Bronze)</em></a> (Phase 3).</p>
-    </figure>
+    <div class="works chain">
+      <figure id="jeong-amber" data-place="Reference painting">
+        <a class="zoom" href="images/work-jeong-amber-2022.jpg"><img src="images/work-jeong-amber-2022.jpg"
+             alt="A yellow and orange border opens inward onto two trapezoids of bare linen — one deep, one shallow — with a small disc of linen left unpainted at the top. The weave of the support is visible wherever the paint stops."></a>
+        <figcaption><span class="painter">Seungjo Jeong<br></span><span class="t">Amber</span>, 2022<br>50 &times; 40 cm &middot; acrylic on linen</figcaption>
+        <p class="rel">Answered by <a href="#ash-play-for-view-finding"><em>A Play for View Finding</em></a> and <a href="#fortnum-considering-sj-schema"><em>Considering SJ’s schema (The Age of Bronze)</em></a><span class="place"> (Reference painting)</span>.</p>
+      </figure>
+      <figure id="ash-play-for-view-finding" data-place="Phase 1">
+        <a class="zoom" href="images/work-ash-a-play-for-view-finding-2026.jpg"><img src="images/work-ash-a-play-for-view-finding-2026.jpg"
+             alt="Vertical panels in soft greens, pinks and greys overlap like sheets of tracing paper. An orange band sits at the top left, a pale blue-white shape falls through the upper centre, and clusters of red, yellow and deep purple gather at the right."></a>
+        <figcaption><span class="painter">Jesse Ash<br></span><span class="t">A Play for View Finding</span>, 2026<br>88 &times; 66 cm &middot; oil on board</figcaption>
+        <p class="rel">In response to <a href="#jeong-amber"><em>Amber</em></a><span class="place"> (Phase 1)</span>.</p>
+      </figure>
+      <figure id="fortnum-considering-sj-schema" data-place="Phase 2">
+        <a class="zoom" href="images/work-fortnum-considering-sj-schema-2026.jpg"><img src="images/work-fortnum-considering-sj-schema-2026.jpg"
+             alt="Two small panels in greys and black, each showing the same standing figure in front of a painted rectangular sheet: one against a warm pale ground, the other against dark grey."></a>
+        <figcaption><span class="painter">Rebecca Fortnum<br></span><span class="t">Considering SJ&rsquo;s schema (The Age of Bronze)</span>, 2026<br>25 &times; 20 cm each, 2 parts &middot; oil on gesso panel</figcaption>
+        <p class="rel">In response to <a href="#jeong-amber"><em>Amber</em></a><span class="place"> (Phase 2)</span>. Answered by <a href="#jeong-age-of-bronze"><em>The Age of Bronze</em></a>.</p>
+      </figure>
+    </div>
+
+    <h3>Phase 3</h3>
+    <div class="works final">
+      <figure id="ash-display-dirty-linen" data-place="Phase 3">
+        <a class="zoom" href="images/work-ash-display-dirty-linen-2026.jpg"><img src="images/work-ash-display-dirty-linen-2026.jpg"
+             alt="Painted in the form of a Polaroid, with a white border and a handwritten note at the lower right. Within it, cloths in orange, yellow, red, teal and dark brown hang from the branches of a tree in bright green foliage."></a>
+        <figcaption><span class="painter">Jesse Ash<br></span><span class="t">Display (dirty linen)</span>, 2026<br>25 &times; 27 cm &middot; oil on board</figcaption>
+      </figure>
+      <figure id="fortnum-age-of-bronze-ii" data-place="Phase 3">
+        <a class="zoom" href="images/work-fortnum-age-of-bronze-ii-2026.jpg"><img src="images/work-fortnum-age-of-bronze-ii-2026.jpg"
+             alt="Two large sheets of paper pinned to the wall, each carrying a standing nude figure in washed blue-green — one paler, one deeper in tone — with one arm raised above the head and the other bent upward, after Rodin’s sculpture."></a>
+        <figcaption><span class="painter">Rebecca Fortnum<br></span><span class="t">Untitled (The Age of Bronze ii)</span>, 2026<br>150 &times; 122 cm each, 2 parts &middot; watercolour, gouache and pencil on paper</figcaption>
+      </figure>
+      <figure id="jeong-age-of-bronze" data-place="Phase 3">
+        <a class="zoom" href="images/work-jeong-age-of-bronze-2026.jpg"><img src="images/work-jeong-age-of-bronze-2026.jpg"
+             alt="A tall narrow column of horizontal bands — white, ochre, charcoal, blue-grey — each softening into the next where they meet."></a>
+        <figcaption><span class="painter">Seungjo Jeong<br></span><span class="t">The Age of Bronze</span>, 2026<br>160 &times; 40 cm &middot; acrylic on linen</figcaption>
+        <p class="rel">In response to <a href="#fortnum-considering-sj-schema"><em>Considering SJ’s schema (The Age of Bronze)</em></a>.</p>
+      </figure>
+    </div>
   </div>
 
   <h2>The exhibition</h2>
@@ -1765,12 +1798,14 @@
     var group = figure && figure.closest('[data-caption]');
     if (!html && group) html = group.getAttribute('data-caption');
 
-    // the painter's name is the heading above the grid, not part of the
-    // caption, so it has to be fetched for the enlarged view
-    var grid = figure && figure.closest('.works');
-    var head = grid && grid.previousElementSibling;
-    if (head && head.tagName === 'H3') {
-      html = '<span class="who">' + head.textContent.trim() + '</span>' + html;
+    // the enlarged view opens with the work's place in the exchange and the
+    // painter ("Phase 1 · Seungjo Jeong"), whatever the grouping
+    if (text) {
+      var clone = text.cloneNode(true);
+      var who = clone.querySelector('.painter');
+      if (who) who.style.display = 'inline';
+      html = clone.innerHTML.trim();
+      if (figure.getAttribute('data-place')) html = figure.getAttribute('data-place') + ' &middot; ' + html;
     }
     cap.innerHTML = html;
     box.hidden = false;
@@ -1802,6 +1837,66 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && box.classList.contains('open')) close();
   });
+})();
+</script>
+<script>
+/* Group the paintings by painter, by phase, or by reference and responses.
+   The figures are moved, not copied, so each painting stays on the page once;
+   without this script the grouping served with the page is what shows. */
+(function () {
+  var groups = {"painter": [{"h": "Jesse Ash", "ids": ["ash-untitled", "ash-play-for-view-finding", "ash-display-screen", "ash-display-dirty-linen"]}, {"h": "Rebecca Fortnum", "ids": ["fortnum-prosopopoeia", "fortnum-portrait-of-space", "fortnum-considering-sj-schema", "fortnum-age-of-bronze-ii"]}, {"h": "Seungjo Jeong", "ids": ["jeong-amber", "jeong-sitter", "jeong-in-transit", "jeong-age-of-bronze"]}], "phase": [{"h": "Reference paintings", "ids": ["ash-untitled", "fortnum-prosopopoeia", "jeong-amber"]}, {"h": "Phase 1", "ids": ["ash-play-for-view-finding", "fortnum-portrait-of-space", "jeong-sitter"]}, {"h": "Phase 2", "ids": ["ash-display-screen", "fortnum-considering-sj-schema", "jeong-in-transit"]}, {"h": "Phase 3", "ids": ["ash-display-dirty-linen", "fortnum-age-of-bronze-ii", "jeong-age-of-bronze"]}], "reference": [{"h": "", "cls": "chain", "ids": ["ash-untitled", "fortnum-portrait-of-space", "jeong-in-transit"]}, {"h": "", "cls": "chain", "ids": ["fortnum-prosopopoeia", "jeong-sitter", "ash-display-screen"]}, {"h": "", "cls": "chain", "ids": ["jeong-amber", "ash-play-for-view-finding", "fortnum-considering-sj-schema"]}, {"h": "Phase 3", "cls": "final", "ids": ["ash-display-dirty-linen", "fortnum-age-of-bronze-ii", "jeong-age-of-bronze"]}]};
+  var box = document.getElementById('paintings');
+  var sw = document.querySelector('.view-switch');
+  if (!box || !sw) return;
+  var figs = {};
+  box.querySelectorAll('figure[id]').forEach(function (f) { figs[f.id] = f; });
+  function show(view) {
+    var frag = document.createDocumentFragment();
+    groups[view].forEach(function (g) {
+      if (g.h) { var h = document.createElement('h3'); h.textContent = g.h; frag.appendChild(h); }
+      var d = document.createElement('div');
+      d.className = 'works' + (g.cls ? ' ' + g.cls : '');
+      g.ids.forEach(function (id) { d.appendChild(figs[id]); });
+      frag.appendChild(d);
+    });
+    box.innerHTML = '';
+    box.appendChild(frag);
+    // the work's place in the exchange closes the first clause of the
+    // relation line, in brackets: in the reference-and-responses rows and when
+    // grouped by painter; not where a heading gives the phase
+    Object.keys(figs).forEach(function (id) {
+      var f = figs[id];
+      f.querySelectorAll('.place, .rel.made').forEach(function (x) { x.remove(); });
+      var row = f.parentNode.classList;
+      if (!(view === 'painter' || (view === 'reference' && row.contains('chain')))) return;
+      var s = document.createElement('span');
+      s.className = 'place';
+      s.textContent = ' (' + f.getAttribute('data-place') + ')';
+      var rel = f.querySelector('.rel');
+      if (!rel) {                     // the two phase 3 works without one
+        rel = document.createElement('p');
+        rel.className = 'rel made';
+        s.textContent = s.textContent.trim();
+        rel.appendChild(s);
+        f.appendChild(rel);
+        return;
+      }
+      var a = [].find.call(rel.querySelectorAll('a'), function (x) {
+        var n = x.nextSibling;
+        return n && n.nodeType === 3 && n.nodeValue.charAt(0) === '.';
+      });
+      if (a) rel.insertBefore(s, a.nextSibling);
+    });
+    box.setAttribute('data-view', view);
+    sw.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-view]');
+    if (b) show(b.getAttribute('data-view'));
+  });
+  sw.hidden = false;
 })();
 </script>
 </body>
